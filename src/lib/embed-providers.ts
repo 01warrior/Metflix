@@ -4,7 +4,7 @@
  * CENTRALIZED CONFIG - All embed providers in ONE file.
  * To add/remove/modify a provider, edit ONLY this file.
  * 
- * VERIFIED: Tested on 2025-07-09 (v4)
+ * VERIFIED: Tested in a real browser on 2026-12-10 (v5)
  * 
  * HOW TO UPDATE:
  * 1. Test the domain: curl -sI "https://DOMAIN/embed/movie/550" | head -1
@@ -44,31 +44,8 @@ export interface EmbedProvider {
  *     tvUrl: "https://example.com/embed/tv/{tmdbId}/{season}/{episode}" }
  */
 export const EMBED_PROVIDERS: EmbedProvider[] = [
-  // === TIER 1: Verified Working (2025-07-02) ===
-  {
-    id: "vidsrc_me",
-    name: "Mirage",
-    color: "#a855f7",
-    quality: "1080p",
-    active: true,
-    langs: ["vostfr"],
-    movieUrl: "https://vidsrcme.ru/embed/movie/{tmdbId}",
-    tvUrl: "https://vidsrcme.ru/embed/tv/{tmdbId}/{season}/{episode}",
-    note: "Working 2025-07-02. Redirects to vidsrcme.ru.",
-  },
-
-  {
-    id: "vidsrc_pm",
-    name: "Rafale",
-    color: "#e50914",
-    quality: "1080p",
-    active: true,
-    langs: ["vostfr", "vf"],
-    movieUrl: "https://vidsrc.pm/embed/movie/{tmdbId}",
-    tvUrl: "https://vidsrc.pm/embed/tv/{tmdbId}/{season}/{episode}",
-    note: "Working 2025-07-02. Reliable VidSrc fork. VF via player.",
-  },
-
+  // === TIER 1: Verified in a real browser (headless Chromium, iframe
+  // with referrerPolicy=no-referrer like detail-view) on 2026-12-10 ===
   {
     id: "anyembed",
     name: "Mustang",
@@ -78,7 +55,55 @@ export const EMBED_PROVIDERS: EmbedProvider[] = [
     langs: ["vostfr"],
     movieUrl: "https://anyembed.xyz/embed/tmdb-movie-{tmdbId}",
     tvUrl: "https://anyembed.xyz/embed/tmdb-tv-{tmdbId}-{season}-{episode}",
-    note: "Working 2025-07-03. SmashyStream backend, direct access.",
+    note: "Working 2026-12-10: 8/8 titles played (movies, series, anime), 0 ad requests.",
+  },
+
+  {
+    id: "vidfast",
+    name: "Concorde",
+    color: "#3b82f6",
+    quality: "1080p",
+    active: true,
+    langs: ["vostfr"],
+    movieUrl: "https://vidfast.pro/movie/{tmdbId}",
+    tvUrl: "https://vidfast.pro/tv/{tmdbId}/{season}/{episode}",
+    note: "Working 2026-12-10: 8/8 titles played, 0 ad-network requests (1 popup on click).",
+  },
+
+  {
+    id: "vidlink",
+    name: "Spitfire",
+    color: "#f43f5e",
+    quality: "1080p",
+    active: true,
+    langs: ["vostfr"],
+    movieUrl: "https://vidlink.pro/movie/{tmdbId}",
+    tvUrl: "https://vidlink.pro/tv/{tmdbId}/{season}/{episode}",
+    note: "Working 2026-12-10: 5/6 titles played, ~10 ad requests per load. Fallback.",
+  },
+
+  {
+    id: "vidsrc_me",
+    name: "Mirage",
+    color: "#a855f7",
+    quality: "1080p",
+    active: false,
+    langs: ["vostfr"],
+    movieUrl: "https://vidsrcme.ru/embed/movie/{tmdbId}",
+    tvUrl: "https://vidsrcme.ru/embed/tv/{tmdbId}/{season}/{episode}",
+    note: "DEAD 2026-12-10. Domain parked ('This domain is for sale').",
+  },
+
+  {
+    id: "vidsrc_pm",
+    name: "Rafale",
+    color: "#e50914",
+    quality: "1080p",
+    active: false,
+    langs: ["vostfr", "vf"],
+    movieUrl: "https://vidsrc.pm/embed/movie/{tmdbId}",
+    tvUrl: "https://vidsrc.pm/embed/tv/{tmdbId}/{season}/{episode}",
+    note: "DEAD 2026-12-10. 301 → vidprime.top, player spins forever (0/6 titles).",
   },
 
   {
@@ -113,7 +138,7 @@ export const EMBED_PROVIDERS: EmbedProvider[] = [
     langs: ["vostfr", "vf"],
     movieUrl: "https://primesrc.me/embed/movie?tmdb={tmdbId}",
     tvUrl: "https://primesrc.me/embed/tv?tmdb={tmdbId}&season={season}&episode={episode}",
-    note: "Working 2025-07-05. 75k+ movies, 240k+ episodes. Multi-host backend (PrimeVid,Voe,Dood).",
+    note: "Re-tested 2026-12-10: page loads but no video starts (0/4). Keep off.",
   },
 
   // === TIER 3: Currently Down (keep as reference, re-enable when back) ===

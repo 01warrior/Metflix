@@ -628,10 +628,10 @@ export function DetailView() {
                     </div>
                   </div>
                 )}
-                {showMirageHint && currentEmbed?.hostProvider === "vidsrc_me" && (
+                {showMirageHint && currentEmbed?.hostProvider === "vidlink" && (
                   <div className="absolute top-2 left-2 right-2 z-30 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-black/80 backdrop-blur-sm border border-yellow-500/30 flex items-center gap-2 sm:gap-3">
                     <p className="text-[11px] sm:text-xs text-yellow-200/90 text-center leading-snug flex-1">
-                      Le serveur Mirage redirige vers des sites externes, cela ne dépend pas de nous. Nous n&apos;avons pas de pub sur ce site. Choisissez le serveur avec lequel vous êtes à l&apos;aise et installez un bloqueur de pub.
+                      Le serveur Spitfire redirige vers des sites externes, cela ne dépend pas de nous. Nous n&apos;avons pas de pub sur ce site. Choisissez le serveur avec lequel vous êtes à l&apos;aise et installez un bloqueur de pub.
                     </p>
                     <button
                       onClick={() => setShowMirageHint(false)}
@@ -642,10 +642,10 @@ export function DetailView() {
                     </button>
                   </div>
                 )}
-                {showMirageHint && currentEmbed?.hostProvider === "vidsrc_pm" && (
+                {showMirageHint && currentEmbed?.hostProvider === "vidfast" && (
                   <div className="absolute top-2 left-2 right-2 z-30 px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-black/80 backdrop-blur-sm border border-white/10 flex items-center gap-2 sm:gap-3">
                     <p className="text-[11px] sm:text-xs text-white/70 text-center leading-snug flex-1">
-                      Le serveur Rafale redirige vers des sites externes, cela ne dépend pas de nous. Nous n&apos;avons pas de pub sur ce site. Choisissez le serveur avec lequel vous êtes à l&apos;aise et installez un bloqueur de pub.
+                      Le serveur Concorde peut ouvrir un onglet externe au premier clic, cela ne dépend pas de nous. Nous n&apos;avons pas de pub sur ce site. Choisissez le serveur avec lequel vous êtes à l&apos;aise et installez un bloqueur de pub.
                     </p>
                     <button
                       onClick={() => setShowMirageHint(false)}
